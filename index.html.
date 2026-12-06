@@ -1,1 +1,111 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Client</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px;font-family:Arial,sans-serif;
+ background:#f4f5f8;color:#20212b;transition:.2s;
+}
+body.dark{background:#101116;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:30px;font-weight:900;letter-spacing:3px}
+.card{
+ background:white;padding:23px;border-radius:20px;
+ margin-top:22px;box-shadow:0 5px 20px #0000000a;
+}
+.dark .card{background:#20212c;box-shadow:none}
+button,select{
+ padding:14px;border:0;border-radius:12px;font-size:15px;
+}
+select{width:100%;margin:8px 0 18px;background:#eee;color:#222}
+.dark select{background:#303441;color:white}
+.play{background:#7957ed;color:white;width:100%;font-weight:bold}
+.toggle{background:#e8e5ff;color:#6045d9;cursor:pointer}
+.dark .toggle{background:#38304f;color:white}
+p{color:#888}
+.switch{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NOVA ✦</div>
+<button class="toggle" onclick="toggleDark()">☾ Theme</button>
+</header>
+
+<div class="card">
+<h1>Welcome to Nova</h1>
+<p>Your Minecraft Java experience.</p>
+
+<h3>Minecraft Version</h3>
+<select id="version">
+<option>1.21.11</option>
+<option>1.21.10</option>
+<option>1.21.9</option>
+<option>1.21.8</option>
+<option>1.21.7</option>
+<option>1.21.6</option>
+<option>1.21.5</option>
+<option>1.21.4</option>
+<option>1.21.3</option>
+<option>1.21.2</option>
+<option>1.21.1</option>
+<option>1.21</option>
+<option>1.20.6</option>
+<option>1.20.4</option>
+<option>1.20.1</option>
+<option>1.19.4</option>
+<option>1.18.2</option>
+<option>1.16.5</option>
+<option>1.12.2</option>
+<option>1.8.9</option>
+</select>
+
+<h3>Mod Loader</h3>
+<select id="loader">
+<option>Vanilla</option>
+<option>Fabric</option>
+<option>Forge</option>
+<option>NeoForge</option>
+</select>
+
+<button class="play" onclick="play()">▶ PLAY</button>
+</div>
+
+<div class="card">
+<h2>Settings</h2>
+<div class="switch">
+<strong>Dark Mode</strong>
+<input type="checkbox" id="darkToggle" onchange="setDark(this.checked)">
+</div>
+<p>Choose your preferred launcher appearance.</p>
+</div>
+
+<div class="card">
+<h2>About Nova</h2>
+<p>Nova Client 1.0</p>
+<p>Made by qdcpvp ❤️</p>
+</div>
+
+<script>
+function setDark(enabled){
+ document.body.classList.toggle('dark',enabled);
+ localStorage.setItem('nova-dark',enabled);
+ document.getElementById('darkToggle').checked=enabled;
+}
+function toggleDark(){
+ setDark(!document.body.classList.contains('dark'));
+}
+setDark(localStorage.getItem('nova-dark')==='true');
+
+function play(){
+ alert('Minecraft Java launching is not connected yet!');
+}
+</script>
+</body>
+</html>
